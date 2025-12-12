@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلب شراء مستخلص سنام الناقة</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Arial", sans-serif;
+    background: #eef6ee;
+    padding: 20px;
+}
+
+/* صندوق الطلب */
+.form-container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 18px;
+    max-width: 450px;
+    margin: auto;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+/* العنوان */
+.title {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #2e7d32;
+}
+
+/* الخانات */
+.input-group {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 42px 14px 14px;
+    border-radius: 12px;
+    border: 2px solid #dcdcdc;
+    background: #fafafa;
+    font-size: 16px;
+    transition: 0.25s;
+}
+.input-group input:focus {
+    border-color: #4CAF50;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(76,175,80,0.3);
+    outline: none;
+    transform: scale(1.02);
+}
+
+/* الأيقونات داخل الخانة */
+.input-group .icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    opacity: 0.7;
+}
+
+/* النص التحذيري */
+small {
+    color: #555;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* بطاقات العروض */
+.offer-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.offer-card {
+    border: 2px solid #ccc;
+    border-radius: 14px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.25s;
+    background: #fafafa;
+}
+
+.offer-card:hover {
+    transform: scale(1.03);
+    border-color: #4CAF50;
+}
+
+.offer-card.selected {
+    background: #e9f7ed;
+    border-color: #4CAF50;
+    box-shadow: 0 0 10px rgba(76,175,80,0.25);
+}
+
+/* الأزرار */
+.send-btn {
+    background: #4CAF50;
+    color: #fff;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.25s;
+}
+.send-btn:hover {
+    transform: scale(1.03);
+    background: #2e7d32;
+}
+
+.audio-btn {
+    background: #2e7d32;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h2 class="title">📝 طلب شراء مستخلص سنام الناقة</h2>
+
+    <button id="audioGuideBtn" class="audio-btn">🔊 تشغيل الإرشادات الصوتية</button>
+
+    <form action="https://formspree.io/f/mdkqyedz" method="POST">
+
+        <!-- الاسم -->
+        <div class="input-group">
+            <span class="icon">👤</span>
+            <input type="text" name="Full Name" placeholder="اسمك الكامل" required>
+        </div>
+        <small>مثال: محمد بن علي</small>
+
+        <!-- الهاتف -->
+        <div class="input-group">
+            <span class="icon">📞</span>
+            <input type="tel" name="Phone Number" placeholder="رقم الهاتف" pattern="[0-9 ]{8,}" required>
+        </div>
+        <small>مثال: 55123456 أو 55 123 456</small>
+
+        <!-- العنوان -->
+        <div class="input-group">
+            <span class="icon">📍</span>
+            <input type="text" name="Address" placeholder="العنوان الكامل" required>
+        </div>
+        <small>مثال: حي النسيم – قرب صيدلية الأمان</small>
+
+        <!-- المنطقة -->
+        <div class="input-group">
+            <span class="icon">🏙️</span>
+            <input type="text" name="City" placeholder="الولاية / المنطقة" required>
+        </div>
+        <small>مثال: أريانة – سكرة</small>
+
+        <label><b>العروض المتوفرة:</b></label>
+
+        <div class="offer-cards">
+
+            <div class="offer-card" onclick="selectOffer('علبة واحدة – 29 دينار – التوصيل مجاني', this)">
+                📦 <b>علبة واحدة</b><br>
+                السعر: <b>29 د</b><br>
+                🚚 التوصيل مجاني
+            </div>
+
+            <div class="offer-card" onclick="selectOffer('Pack علبتان – 39.9 دينار – التوصيل مجاني', this)">
+                📦📦 <b>Pack علبتان</b><br>
+                السعر: <b>39.9 د</b><br>
+                🚚 التوصيل مجاني
+            </div>
+        </div>
+
+        <input type="hidden" name="Offer" id="OfferInput" required>
+
+        <button type="submit" class="send-btn">إرسال الطلب</button>
+
+    </form>
+</div>
+
+<script>
+function selectOffer(value, element) {
+    document.querySelectorAll('.offer-card').forEach(card => card.classList.remove('selected'));
+    element.classList.add('selected');
+    document.getElementById('OfferInput').value = value;
+}
+
+/* الصوت */
+const guideText = `
+يرجى إدخال اسمك الكامل، رقم هاتفك، العنوان بالتفصيل،
+ثم الولاية أو المنطقة، ثم اختيار العرض المناسب.
+وبعدها اضغط على إرسال الطلب.
+`;
+
+document.getElementById('audioGuideBtn').onclick = () => {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(guideText);
+    u.lang = "ar-SA";
+    speechSynthesis.speak(u);
+};
+</script>
+
+</body>
+</html>
